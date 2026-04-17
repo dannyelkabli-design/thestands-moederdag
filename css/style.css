@@ -638,13 +638,263 @@ a {
 
 .fade-in {
   opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .fade-in--visible {
   opacity: 1;
   transform: translateY(0);
+}
+
+/* ===================== */
+/* WOW VISUALS           */
+/* ===================== */
+
+/* --- Gold Particles Canvas --- */
+.hero__particles {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* --- Hero entrance animation --- */
+.hero__content {
+  animation: heroEntrance 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes heroEntrance {
+  0% { opacity: 0; transform: translateY(60px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.hero__label {
+  animation: labelSlide 1s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes labelSlide {
+  0% { opacity: 0; letter-spacing: 12px; }
+  100% { opacity: 1; letter-spacing: 4px; }
+}
+
+.hero__line-top {
+  animation: lineGrow 1.2s 0.5s ease-out both;
+}
+
+.hero__line-bottom {
+  animation: lineGrow 1.2s 0.7s ease-out both;
+}
+
+@keyframes lineGrow {
+  0% { transform: translateX(-50%) scaleY(0); }
+  100% { transform: translateX(-50%) scaleY(1); }
+}
+
+.hero__scroll {
+  animation: scrollPulse 2s 1.5s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.4; transform: translateX(-50%) translateY(0); }
+  50% { opacity: 1; transform: translateX(-50%) translateY(6px); }
+}
+
+/* --- Gold shimmer text effect --- */
+.gold {
+  color: var(--gold);
+  background: linear-gradient(
+    120deg,
+    var(--gold) 0%,
+    #e8d5a3 25%,
+    var(--gold) 50%,
+    #a8884a 75%,
+    var(--gold) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* --- CTA button shine sweep --- */
+.btn--gold {
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.btn--gold::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent 0%,
+    rgba(255,255,255,0.4) 50%,
+    transparent 100%
+  );
+  z-index: 2;
+  animation: btnShine 3s 2s ease-in-out infinite;
+}
+
+@keyframes btnShine {
+  0% { left: -100%; }
+  20% { left: 120%; }
+  100% { left: 120%; }
+}
+
+/* --- Staggered card reveals --- */
+.usp-card,
+.persona-card {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s,
+              box-shadow 0.3s;
+}
+
+.fade-in--visible .usp-card,
+.fade-in--visible .persona-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-in--visible .usp-card:nth-child(1),
+.fade-in--visible .persona-card:nth-child(1) { transition-delay: 0s; }
+.fade-in--visible .usp-card:nth-child(2),
+.fade-in--visible .persona-card:nth-child(2) { transition-delay: 0.15s; }
+.fade-in--visible .usp-card:nth-child(3),
+.fade-in--visible .persona-card:nth-child(3) { transition-delay: 0.3s; }
+
+/* --- Card gold glow on hover --- */
+.usp-card:hover {
+  border-color: var(--gold);
+  box-shadow: 0 0 30px rgba(201, 169, 110, 0.15), inset 0 0 30px rgba(201, 169, 110, 0.05);
+}
+
+.persona-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 30px rgba(201, 169, 110, 0.1);
+}
+
+/* --- Section divider animation --- */
+.section-divider {
+  transform: scaleX(0);
+  transition: transform 0.8s 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-in--visible .section-divider {
+  transform: scaleX(1);
+}
+
+/* --- Showcase image parallax zoom --- */
+.showcase__image img {
+  transition: transform 8s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scale(1.1);
+}
+
+.fade-in--visible .showcase__image img {
+  transform: scale(1);
+}
+
+/* --- Showcase spec rows slide in --- */
+.showcase__spec {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-in--visible .showcase__spec:nth-child(1) { opacity: 1; transform: translateX(0); transition-delay: 0.1s; }
+.fade-in--visible .showcase__spec:nth-child(2) { opacity: 1; transform: translateX(0); transition-delay: 0.25s; }
+.fade-in--visible .showcase__spec:nth-child(3) { opacity: 1; transform: translateX(0); transition-delay: 0.4s; }
+.fade-in--visible .showcase__spec:nth-child(4) { opacity: 1; transform: translateX(0); transition-delay: 0.55s; }
+
+/* --- Story quote typewriter-style reveal --- */
+.story__quote {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.8s 0.4s ease-out, transform 0.8s 0.4s ease-out;
+}
+
+.fade-in--visible .story__quote {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- FAQ items staggered reveal --- */
+.faq__item {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-in--visible .faq__item:nth-child(1) { opacity: 1; transform: translateY(0); transition-delay: 0.1s; }
+.fade-in--visible .faq__item:nth-child(2) { opacity: 1; transform: translateY(0); transition-delay: 0.2s; }
+.fade-in--visible .faq__item:nth-child(3) { opacity: 1; transform: translateY(0); transition-delay: 0.3s; }
+.fade-in--visible .faq__item:nth-child(4) { opacity: 1; transform: translateY(0); transition-delay: 0.4s; }
+
+/* --- FAQ question hover glow --- */
+.faq__question:hover {
+  color: var(--gold);
+}
+
+.faq__question {
+  transition: color 0.3s;
+}
+
+/* --- Final CTA pulsing glow --- */
+.final-cta .btn--gold {
+  animation: ctaPulse 2.5s 1s ease-in-out infinite;
+}
+
+@keyframes ctaPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 169, 110, 0.4); }
+  50% { box-shadow: 0 0 30px 8px rgba(201, 169, 110, 0.2); }
+}
+
+/* parallax handled by JS */
+
+/* --- Nav logo subtle float --- */
+.nav__logo {
+  animation: logoFloat 4s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* --- Section heading text reveal --- */
+.usps__title,
+.personas__title,
+.faq__title,
+.showcase__title,
+.story__title,
+.final-cta__title {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.8s 0.1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-in--visible .usps__title,
+.fade-in--visible .personas__title,
+.fade-in--visible .faq__title,
+.fade-in--visible .showcase__title,
+.fade-in--visible .story__title,
+.fade-in--visible .final-cta__title {
+  clip-path: inset(0 0% 0 0);
 }
 
 /* ===================== */
