@@ -631,3 +631,145 @@ a {
   font-size: 11px;
   color: var(--grey-darker);
 }
+
+/* ===================== */
+/* SCROLL ANIMATIONS     */
+/* ===================== */
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.fade-in--visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===================== */
+/* RESPONSIVE — TABLET   */
+/* ===================== */
+
+@media (max-width: 1023px) {
+  .usps__grid,
+  .personas__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .showcase,
+  .story {
+    grid-template-columns: 1fr;
+  }
+
+  .showcase__image,
+  .story__image {
+    min-height: 300px;
+  }
+}
+
+/* ===================== */
+/* RESPONSIVE — MOBILE   */
+/* ===================== */
+
+@media (max-width: 767px) {
+  /* Navigation */
+  .nav {
+    padding: 16px 24px;
+  }
+
+  .nav__hamburger {
+    display: block;
+    z-index: 20;
+  }
+
+  .nav__links {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(13, 13, 13, 0.95);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    font-size: 16px;
+    z-index: 15;
+  }
+
+  .nav__links--open {
+    display: flex;
+  }
+
+  .nav__hamburger--open span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+
+  .nav__hamburger--open span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav__hamburger--open span:nth-child(3) {
+    transform: rotate(-45deg) translate(5px, -5px);
+  }
+
+  /* Hero */
+  .hero__title {
+    font-size: 36px;
+  }
+
+  .hero__content {
+    padding: 60px 20px 40px;
+  }
+
+  .hero__description {
+    font-size: 15px;
+  }
+
+  /* Sections */
+  .usps,
+  .personas,
+  .faq,
+  .final-cta {
+    padding: 60px 24px;
+  }
+
+  .usps__grid,
+  .personas__grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .usps__title,
+  .personas__title,
+  .faq__title {
+    font-size: 28px;
+  }
+
+  .showcase,
+  .story {
+    grid-template-columns: 1fr;
+  }
+
+  .showcase__details,
+  .story__text {
+    padding: 40px 24px;
+  }
+
+  .story__title {
+    font-size: 24px;
+  }
+
+  /* Final CTA */
+  .final-cta__title {
+    font-size: 30px;
+  }
+
+  .btn--large {
+    padding: 16px 36px;
+    font-size: 12px;
+  }
+
+  .footer {
+    padding: 24px;
+  }
+}
