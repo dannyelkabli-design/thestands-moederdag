@@ -49,7 +49,7 @@ De pagina voelt als een spread uit een luxe lifestyle magazine. Donker, elegant,
 - **Achtergrond:** Productfoto van de huidige site met donkere gradient overlay (60-70% opacity)
 - **Navigatie:** Transparante topbar — "THE STANDS" logo links, 3 links rechts (Shop, Over Ons, Moederdag). "Moederdag" in goud als actieve staat
 - **Content:**
-  - Subheading: "Moederdag 2025 · Limited Editie" — goud, uppercase, klein
+  - Subheading: "Moederdag 2026 · Limited Editie" — goud, uppercase, klein
   - Headline: "Het Cadeau Dat Ze *Elke Dag* Waardeert" — 52px Playfair Display, "Elke Dag" in goud italic
   - Beschrijving: Eén zin over het product — 17px, grijs
   - CTA-knop: "BESTEL NU →" — gouden achtergrond, zwarte tekst, uppercase, ruime padding
@@ -107,10 +107,10 @@ De pagina voelt als een spread uit een luxe lifestyle magazine. Donker, elegant,
 - **Layout:** Gecentreerde heading, smalle kolom (max 650px)
 - **Heading:** "Veelgestelde Vragen"
 - **FAQ-items** met accordion-functionaliteit:
-  1. Komt het op tijd voor Moederdag?
-  2. Kan ik het laten inpakken als cadeau?
-  3. Voor welke tassen is de standaard geschikt?
-  4. Wat als ze het al heeft?
+  1. **Komt het op tijd voor Moederdag?** — "Ja! Bestel vóór 7 mei en je ontvangt het ruim op tijd voor Moederdag (11 mei). We verzenden met zorg zodat het perfect aankomt."
+  2. **Kan ik het laten inpakken als cadeau?** — "Uiteraard! Elke bestelling wordt standaard in een luxe cadeauverpakking geleverd. Voeg eventueel een persoonlijk kaartje toe bij het afrekenen."
+  3. **Voor welke tassen is de standaard geschikt?** — "De standaard is ontworpen voor handtassen, shoppers, clutches en rugzakken. Of het nu een designer tas is of je dagelijkse shopper — hij houdt ze allemaal mooi in vorm."
+  4. **Wat als ze het al heeft?** — "Retourneren kan altijd binnen 30 dagen, geen vragen gesteld. Maar eerlijk? Eentje extra voor in de slaapkamer of bij de voordeur is net zo handig."
 - **Interactie:** Klik op vraag om antwoord te tonen/verbergen
 - **Styling:** Gouden +/− iconen, dunne scheidingslijnen, antwoord in grijs
 
@@ -151,9 +151,21 @@ thestands-redesign/
 └── images/             # Productfoto's (gedownload van huidige site)
 ```
 
+## Afbeeldingen
+
+De volgende afbeeldingen worden van de huidige site overgenomen en lokaal opgeslagen in `images/`:
+
+| Bestand | Bron | Gebruik |
+|---------|------|---------|
+| `hero-bg.jpg` | Hero-afbeelding van de huidige pagina (zwarte standaard in woonkamer) | Hero achtergrond met overlay |
+| `product-showcase.jpg` | Productfoto close-up van de tassenstandaard | Sectie 3: Product Showcase links |
+| `sfeerbeeld.jpg` | Sfeerbeeld/lifestyle foto van de huidige pagina | Sectie 5: Cadeau-Ervaring rechts |
+
+Afbeeldingen worden gedownload tijdens implementatie. Als een afbeelding niet beschikbaar is, wordt een donkere placeholder met tekst gebruikt totdat de juiste afbeelding wordt aangeleverd.
+
 ## Content Bron
 
-Alle tekst en afbeeldingen worden overgenomen van de huidige pagina op thestands.nl/moederdagcadeau-stijlvolle-vrouw-tassenstandaard/, maar ingekort en herschreven voor de magazine-stijl. De emotionele copy wordt behouden maar strakker gemaakt.
+Alle tekst wordt overgenomen van de huidige pagina op thestands.nl/moederdagcadeau-stijlvolle-vrouw-tassenstandaard/, maar ingekort en herschreven voor de magazine-stijl. De emotionele copy wordt behouden maar strakker gemaakt.
 
 ## CTA Links
 
