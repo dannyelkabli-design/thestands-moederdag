@@ -381,3 +381,59 @@ a {
   font-size: 15px;
   color: var(--ivory);
 }
+
+/* ===================== */
+/* PERSONA CARDS         */
+/* ===================== */
+
+.personas {
+  padding: 80px 48px;
+  text-align: center;
+}
+
+.personas__title {
+  font-family: var(--font-heading);
+  font-size: 36px;
+  color: var(--ivory);
+  font-weight: 400;
+  margin-bottom: 48px;
+}
+
+.personas__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.persona-card {
+  background: var(--surface);
+  padding: 36px 28px;
+  border-bottom: 2px solid var(--gold);
+  text-align: left;
+  transition: transform 0.3s;
+}
+
+.persona-card:hover {
+  transform: translateY(-4px);
+}
+
+.persona-card__emoji {
+  font-size: 32px;
+  margin-bottom: 16px;
+}
+
+.persona-card__title {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  color: var(--ivory);
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.persona-card__text {
+  font-size: 14px;
+  color: var(--grey);
+  line-height: 1.7;
+}
